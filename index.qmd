@@ -1,0 +1,16 @@
+---
+title: "Shamari Harrison"
+subtitle: "Quantitative research, machine learning, AI engineering and scalable computing — projects and write-ups."
+listing:
+  contents:
+    - posts
+    - series
+  type: default
+  fields: [title, description, categories, reading-time]
+  sort: "title"
+  categories: true
+page-layout: full
+title-block-banner: false
+---
+
+

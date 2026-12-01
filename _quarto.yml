@@ -1,0 +1,27 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Shamari Harrison"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: series.qmd
+        text: Series
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/shamharri
+      - icon: linkedin
+        href: https://www.linkedin.com/in/YOUR-LINKEDIN
+  search: true
+
+format:
+  html:
+    theme: litera
+    css: styles.css
+    toc: true
+    code-copy: true

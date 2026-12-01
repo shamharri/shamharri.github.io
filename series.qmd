@@ -1,0 +1,14 @@
+---
+title: "Series"
+listing:
+  - id: trend-research
+    contents: series/trend-research
+    type: table
+    fields: [title, description]
+    sort: "title"
+---
+
+## Crypto Trend Strategy Research
+
+::: {#trend-research}
+:::
