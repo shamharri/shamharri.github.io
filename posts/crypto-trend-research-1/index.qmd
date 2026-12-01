@@ -1,0 +1,16 @@
+---
+title: "Crypto Trend Research (Part 1: The Idea)"
+description: "Example series post, part 1. Replace with your own."
+categories: [Quantitative Research]
+content-type: series
+series-id: crypto-trend-research
+series-title: "Crypto Trend Research"
+series-part: 1
+order: 20
+---
+
+<!-- EXAMPLE POST: replace with your own write-up or delete this folder. -->
+
+## Section
+
+Text.

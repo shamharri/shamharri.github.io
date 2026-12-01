@@ -1,0 +1,16 @@
+---
+title: "Crypto Trend Research (Part 2: Results vs Holding BTC)"
+description: "Example series post, part 2. Replace with your own."
+categories: [Quantitative Research]
+content-type: series
+series-id: crypto-trend-research
+series-title: "Crypto Trend Research"
+series-part: 2
+order: 20
+---
+
+<!-- EXAMPLE POST: replace with your own write-up or delete this folder. -->
+
+## Section
+
+Text.

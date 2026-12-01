@@ -1,2 +1,25 @@
+# Quarto
 /.quarto/
 **/*.quarto_ipynb
+
+# Built site: GitHub Actions builds and publishes it, so it isn't committed
+/docs/
+
+# Python
+venv/
+.venv/
+**/__pycache__/
+**/*.py[cod]
+.ipynb_checkpoints/
+
+# Secrets and private work (never pushed)
+.env
+private/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+!.vscode/settings.json
+!.vscode/extensions.json
