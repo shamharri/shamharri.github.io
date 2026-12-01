@@ -1,27 +1,44 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - index.qmd
+    - pages/*.qmd
+    - posts/*/index.qmd
+    - posts/*/index.ipynb
+  resources:
+    - assets/
+  pre-render:
+    - python scripts/generate_indexes.py
 
 website:
   title: "Shamari Harrison"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - href: series.qmd
-        text: Series
-      - href: about.qmd
-        text: About
-    right:
-      - icon: github
-        href: https://github.com/shamharri
-      - icon: linkedin
-        href: https://www.linkedin.com/in/YOUR-LINKEDIN
-  search: true
+  site-url: "https://shamharri.github.io"
+  description: "Quantitative research, machine learning, AI engineering and scalable computing."
+  page-navigation: true
+  page-footer:
+    center: "© Shamari Harrison"
 
 format:
   html:
-    theme: litera
+    theme: none
     css: styles.css
+    include-before-body: _includes/nav.html
+    mainfont: '"Charter", "Georgia", serif'
+    fontsize: 1.15rem
+    fontcolor: "#292524"
+    linkcolor: "#8B4513"
+    backgroundcolor: "#FDFCF9"
     toc: true
+    toc-location: right
+    toc-title: "On this page"
+    number-sections: true
     code-copy: true
+    code-fold: show
+    anchor-sections: true
+    smooth-scroll: true
+    html-math-method: katex
+
+execute:
+  freeze: auto
+  enabled: false

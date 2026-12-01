@@ -1,12 +1,463 @@
-/* css styles */body {
-  font-family: Charter, "Bitstream Charter", Georgia, serif;
-  background-color: #FDFCF9;
-  color: #292524;
-  font-size: 1.05rem;
+/* Site stylesheet. Adapted from steveya.github.io (MIT License, see LICENSE). */
+
+/* ===================================================================
+   THEME: change the site's colours and fonts here.
+   Everything below uses these variables.
+   =================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Mono:wght@400&display=swap");
+
+/* ---------- Fonts (shared by every theme) ---------- */
+:root {
+    --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-heading: "IBM Plex Serif", Georgia, serif;
+    --font-ui: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", Consolas, monospace;
 }
-a, .navbar-brand { color: #8B4513; }
-a:hover { color: #5c2d0c; }
-.navbar { background-color: #FDFCF9 !important; border-bottom: 1px solid #e7e2d9; }
-.navbar .nav-link, .navbar-title { color: #292524 !important; }
-.listing-category { border-color: #8B4513; color: #8B4513; }
-h1, h2, h3 { font-family: Charter, Georgia, serif; }
+
+/* ---------- Colour themes ----------
+   Exactly ONE theme should be active.
+   To switch in VS Code:
+     1. Select the active theme's block (the ":root {" line down to its "}")
+        and press Ctrl + / to comment it out.
+     2. Select the theme you want, from its first line down to its last line,
+        and press Ctrl + / to turn it on.
+   Leave the "===== NAME =====" label lines alone.
+
+   What each colour is for:
+     --bg            page background
+     --text          body text
+     --heading       titles and headings
+     --accent        links, post titles, menu
+     --accent-hover  links on hover
+     --muted         category tags, reading time
+     --soft-text     post descriptions in lists
+     --code-bg       code block background
+     --line          divider lines
+     --accent-faint  link underlines, search box glow */
+
+/* ===== warm brown) ===== */
+/* :root {
+    --bg: #FDFCF9;
+    --text: #292524;
+    --heading: #2E2B2B;
+    --accent: #8B4513;
+    --accent-hover: #A55233;
+    --muted: #78716C;
+    --soft-text: #444444;
+    --code-bg: #F7F5F0;
+    --line: rgba(0, 0, 0, 0.08);
+    --accent-faint: rgba(139, 69, 19, 0.20);
+} */
+
+/* ===== NAVY ===== */
+/* :root {
+    --bg: #F7F8FA;
+    --text: #1F2933;
+    --heading: #102A43;
+    --accent: #1E3A5F;
+    --accent-hover: #2F6690;
+    --muted: #627D98;
+    --soft-text: #3E4C59;
+    --code-bg: #EDF1F6;
+    --line: rgba(16, 42, 67, 0.10);
+    --accent-faint: rgba(30, 58, 95, 0.18);
+} */
+
+/* ===== TEAL ===== */
+/* :root {
+    --bg: #F4F7F8;
+    --text: #1B2830;
+    --heading: #0E2A35;
+    --accent: #0F6670;
+    --accent-hover: #138A96;
+    --muted: #5E7882;
+    --soft-text: #34474F;
+    --code-bg: #E6EEF0;
+    --line: rgba(14, 42, 53, 0.10);
+    --accent-faint: rgba(15, 102, 112, 0.18);
+} */
+
+/* ===== FOREST ===== */
+/* :root {
+    --bg: #F5F7F4;
+    --text: #1F2A24;
+    --heading: #14251C;
+    --accent: #2D5A47;
+    --accent-hover: #3F7A61;
+    --muted: #6B7F73;
+    --soft-text: #3D4A42;
+    --code-bg: #E9EEE9;
+    --line: rgba(20, 37, 28, 0.10);
+    --accent-faint: rgba(45, 90, 71, 0.18);
+} */
+
+/* ===== TERRACOTTA ===== */
+/* :root {
+    --bg: #FCF8F4;
+    --text: #2E2622;
+    --heading: #3A2A22;
+    --accent: #A0482A;
+    --accent-hover: #B4532F;
+    --muted: #7C6A60;
+    --soft-text: #4A3F39;
+    --code-bg: #F5ECE4;
+    --line: rgba(90, 50, 30, 0.10);
+    --accent-faint: rgba(160, 72, 42, 0.22);
+} */
+
+/* ===== SAGE ===== */
+/* :root {
+    --bg: #F9FAF5;
+    --text: #262A22;
+    --heading: #2C3326;
+    --accent: #4E6B3A;
+    --accent-hover: #5A7C43;
+    --muted: #6E7566;
+    --soft-text: #3E453A;
+    --code-bg: #EEF1E6;
+    --line: rgba(50, 70, 40, 0.10);
+    --accent-faint: rgba(78, 107, 58, 0.22);
+} */
+
+/* ===== PLUM ===== */
+/* :root {
+    --bg: #FCF9FA;
+    --text: #2B2429;
+    --heading: #33252F;
+    --accent: #7A3B62;
+    --accent-hover: #9A5180;
+    --muted: #78697A;
+    --soft-text: #463C44;
+    --code-bg: #F4ECF1;
+    --line: rgba(80, 40, 70, 0.10);
+    --accent-faint: rgba(122, 59, 98, 0.22);
+} */
+
+/* ===== DUSTY BLUE ===== */
+:root {
+    --bg: #FAF8F5;
+    --text: #272A2E;
+    --heading: #262E3A;
+    --accent: #3F5F86;
+    --accent-hover: #4D6E97;
+    --muted: #676D7A;
+    --soft-text: #3E4450;
+    --code-bg: #EEF0F2;
+    --line: rgba(40, 55, 80, 0.10);
+    --accent-faint: rgba(63, 95, 134, 0.22);
+}
+
+/* --- 1. The Layout Skeleton (Crucial Fixes) --- */
+body {
+    /* Center the page content */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    /* Top/Bottom padding, Side gutters */
+
+    /* Typography Foundation */
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* --- 2. Taming the "Overblown" Images --- */
+/* This forces images to never exceed the text column width */
+img,
+figure {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 2rem auto;
+    /* Center images vertically and horizontally */
+    border-radius: 2px;
+    /* Slight polish */
+}
+
+/* Optional: Add a subtle border to white-background charts so they don't bleed into the page */
+img {
+    border: 1px solid var(--line);
+}
+
+/* --- 3. Math & Code Layout --- */
+/* Ensure code blocks don't stretch the page */
+pre,
+code {
+    background-color: var(--code-bg);
+    font-family: var(--font-mono);
+    /* Slightly darker than body */
+    border-radius: 4px;
+    font-size: 0.9em;
+    overflow-x: auto;
+    /* Scroll horizontally if code is too long */
+}
+
+/* Display Math Spacing */
+.katex-display {
+    margin: 2em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* --- 4. Navigation & Header Polish --- */
+/* If you have a navbar, we need to constrain it too if theme is 'none' */
+header,
+nav {
+    max-width: 100%;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    align-items: center;
+}
+
+.site-nav-spacer {
+    flex: 1;
+}
+
+/* Search page input */
+.post-search {
+    width: 100%;
+    max-width: 750px;
+    display: block;
+    margin: 1.25rem auto 2rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+}
+
+.post-search:focus {
+    outline: none;
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 0 3px var(--accent-faint);
+}
+
+.site-nav a {
+    border-bottom: none;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-faint);
+}
+
+a:hover {
+    color: var(--accent-hover);
+    border-bottom-color: var(--accent-hover);
+}
+
+/* --- 5. Theorem Environments (Refined) --- */
+.theorem,
+.lemma,
+.proof {
+    margin: 2em 0;
+    padding-left: 1.5em;
+    border-left: 3px solid var(--accent);
+}
+
+.theorem-title {
+    font-weight: bold;
+    font-family: sans-serif;
+    /* Contrast against serif body */
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5em;
+    display: block;
+}
+
+/* --- MAIN PAGE: The "Journal" Listing Layout --- */
+
+/* 1. Container Reset */
+.quarto-listing-default {
+    max-width: 750px;
+    /* Slightly narrower than posts for elegance */
+    margin: 0 auto;
+}
+
+.list {
+    list-style: none;
+    /* No bullets */
+    padding: 0;
+}
+
+/* 2. The Individual Article Card */
+.quarto-post {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    transition: transform 0.2s ease;
+}
+
+/* Optional: Slight shift on hover */
+.quarto-post:hover {
+    transform: translateX(5px);
+}
+
+/* 3. Metadata line (reading time) */
+.listing-date,
+.listing-reading-time {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* No date shown, so no separator before reading time */
+.listing-reading-time::before {
+    content: none;
+}
+
+/* 4. The Title */
+a.listing-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    /* Large and confident */
+    font-weight: 700;
+    color: var(--heading) !important;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    border-bottom: none !important;
+    /* Remove link underline for title */
+}
+
+a.listing-title:hover {
+    color: var(--accent-hover) !important;
+}
+
+/* 5. The Abstract/Description */
+.listing-description {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--soft-text);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.listing-description .toc {
+    display: none;
+}
+
+/* 6. Categories (Tags) */
+/* --- Minimalist Categories (No Box) --- */
+.listing-categories {
+    margin-top: 0.5rem;
+    /* Tighter to the description */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* --- Listing pagination polish --- */
+.listing-no-matching {
+    display: none;
+}
+
+.listing-pagination .pagination {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.listing-pagination .page-item {
+    margin: 0;
+}
+
+.listing-pagination .page-link {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    color: var(--heading);
+    text-decoration: none;
+    border-bottom: none;
+}
+
+.listing-pagination .page-link:hover {
+    border-color: var(--accent-hover);
+    color: var(--accent-hover);
+}
+
+.listing-pagination .page-item.active .page-link {
+    background-color: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.listing-category {
+    /* Resetting the box model */
+    border: none;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+
+    /* Typography */
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    /* Wide spacing for elegance */
+    color: var(--muted);
+    /* Light grey, subtle */
+
+    /* Layout */
+    margin-right: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Optional: Add a subtle hash symbol before tags to denote topic */
+.listing-category::before {
+    content: "#";
+    color: var(--line);
+    /* Very faint hash */
+    margin-right: 2px;
+}
+
+/* Interaction */
+.listing-category:hover {
+    color: var(--accent-hover);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* --- Headings, menu and page title use the theme fonts and colours --- */
+h1, h2, h3, h4, .title {
+    font-family: var(--font-heading);
+    color: var(--heading);
+}
+.site-nav a {
+    color: var(--accent);
+    font-weight: 500;
+}
+.site-nav a:hover {
+    color: var(--accent-hover);
+}
+#title-block-header {
+    border-bottom: 1px solid var(--line);
+}

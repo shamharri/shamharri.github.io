@@ -1,0 +1,16 @@
+---
+title: "Handling Skewed Joins in PySpark"
+description: "Salting, broadcast joins and AQE for joins where a few keys dominate."
+categories: [PySpark]
+content-type: note
+draft: true
+---
+
+<!-- EXAMPLE DRAFT: `draft: true` means this shows in `quarto preview` but is
+     never published. Delete the draft line when it's ready. -->
+
+## Problem
+
+## Approach
+
+## Results

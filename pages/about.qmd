@@ -1,0 +1,11 @@
+---
+title: "About"
+toc: false
+number-sections: false
+---
+
+Write 3–5 lines about yourself here: what you work on, what you're interested in, and what kind of roles you're looking for.
+
+- CV: [download](../assets/cv.pdf)
+- GitHub: [shamharri](https://github.com/shamharri)
+- LinkedIn: [your profile](https://www.linkedin.com/in/YOUR-LINKEDIN)

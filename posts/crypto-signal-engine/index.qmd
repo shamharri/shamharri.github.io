@@ -1,0 +1,33 @@
+---
+title: "Crypto Signal Engine"
+description: "LightGBM with triple-barrier labelling on Binance data."
+categories: [Machine Learning, Quantitative Research]
+content-type: note
+project-ids: [crypto-signal-engine]
+order: 10
+---
+
+<!-- EXAMPLE POST: replace with your own write-up or delete this folder. -->
+
+## Problem
+
+What question are you answering, and why does it matter?
+
+## Approach
+
+Labels follow the triple-barrier method [@lopezdeprado2018].
+
+```python
+import lightgbm as lgb
+
+model = lgb.LGBMClassifier(n_estimators=500, learning_rate=0.02)
+```
+
+## Results
+
+Add a chart here: `![Out-of-sample equity curve](equity.png)` with the image saved in this post's folder.
+
+## What I'd do next
+
+- Next experiment
+- Known limitations

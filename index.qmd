@@ -1,16 +1,22 @@
 ---
 title: "Shamari Harrison"
-subtitle: "Quantitative research, machine learning, AI engineering and scalable computing — projects and write-ups."
 listing:
   contents:
-    - posts
-    - series
+    - posts/*/index.qmd
+    - posts/*/index.ipynb
+  sort:
+    - "order"
+    - "title"
   type: default
+  sort-ui: false
+  filter-ui: false
+  image-height: 0px
   fields: [title, description, categories, reading-time]
-  sort: "title"
-  categories: true
+  page-size: 10
 page-layout: full
 title-block-banner: false
+toc: false
+number-sections: false
 ---
 
-
+Welcome. Here you'll find projects and write-ups on quantitative research, machine learning, AI engineering and scalable computing.

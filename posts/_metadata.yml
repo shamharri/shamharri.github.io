@@ -1,8 +1,11 @@
-# options specified here will apply to all posts in this folder
+format:
+  html:
+    toc: true
+    toc-location: right
+    toc-title: "On this page"
+    code-copy: true
+    code-fold: show
+    anchor-sections: true
+    smooth-scroll: true
 
-# freeze computational output
-# (see https://quarto.org/docs/projects/code-execution.html#freeze)
-freeze: true
-
-# Enable banner style title blocks
-title-block-banner: true
+bibliography: ../../references.bib

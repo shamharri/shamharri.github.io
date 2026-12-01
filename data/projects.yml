@@ -1,0 +1,28 @@
+# Long-running projects shown on the Projects page.
+# Link posts to a project with `project-ids: [<id>]` in the post's front matter.
+# A series whose `series-id` matches a project id is linked automatically.
+#
+# Fields:
+#   id         unique slug (used in project-ids / series-id)
+#   title      shown as the heading
+#   order      lower = higher up the page
+#   status     active | wip   (wip adds "(WIP)" to the heading)
+#   summary    one or two sentences
+#   repo_links optional list of {label, text, url}
+
+projects:
+  - id: crypto-signal-engine
+    title: "Crypto Signal Engine"
+    order: 10
+    status: active
+    summary: "Machine-learning trading signals on crypto: LightGBM with triple-barrier labelling on Binance data."
+    repo_links:
+      - label: "Code"
+        text: "available on request"
+        url: "../pages/about.html"
+
+  - id: crypto-trend-research
+    title: "Crypto Trend Research"
+    order: 20
+    status: wip
+    summary: "Testing a long/short crypto trend strategy against simply holding BTC."
