@@ -1,0 +1,92 @@
+---
+title: "Crypto Trend Research: From Momentum Edge to an Honest Strategy"
+description: "A research notebook that tests crypto trend signals, position sizing and portfolio layers, with explicit time and coin holdouts."
+categories: [Quantitative Research]
+content-type: note
+project-ids: [crypto-trend-research]
+draft: false
+---
+
+date 27.12.2026
+
+## The question
+
+A crypto momentum strategy is simple to describe: coins that have been rising may continue rising, at least for a while. The difficult part is deciding whether that effect is real enough to survive costs and whether a more complex rule is better than leaving the strategy alone.
+
+This notebook asks both questions. It starts with the relationship between past returns and the next day's return, then adds a backtest, filters, sizing and other portfolio layers one at a time. Choices are made on 2019-2022, with 2023-today used as a later-period holdout. It also tests ranks 21-50 as unseen coins, both in the design years and in the holdout years.
+
+The central concern is not whether a backtest can find a profitable route in hindsight. It is whether a rule chosen on past data still works on data it never used to make choices.
+
+## Measuring the trend rather than the strategy
+
+Before mixing sizing, costs and several rules, the notebook measures the effect directly. For each coin-day, it compares the sign of a past return with the next-day return. The result is divided by daily volatility so that a move in a calm coin is not treated the same as the same percentage move in a volatile coin.
+
+The test uses 3, 5, 10 and 20-day lookbacks. Always-long and always-short positions provide baselines, while random signs provide a simple check for luck. In the design years, trend added roughly 3-5 units of edge over those baselines for both sides; in the holdout, the addition was roughly 1-2.6 units. The random-sign trials averaged -0.02, with a ±1.45 95% range.
+
+![Trend-signal edge added over always-long and always-short baselines for each lookback and period](trend-edge-by-lookback.png){fig-alt="Bar chart comparing trend-signal edge added over always-long and always-short baselines across 3, 5, 10 and 20-day lookbacks in design and holdout periods." fig-cap="Trend-signal edge by lookback and period."}
+
+The chart shows the pattern in this particular dataset: positive additions in both periods, but weaker in the holdout. It is not a guarantee that a particular lookback will work.
+
+A second test averages the risers-minus-fallers spread across coins within each day, which helps avoid treating correlated coins as independent observations. In the design years, t-statistics were 3.16-5.49 for the four lookbacks, clearing the notebook's stricter t > 3 bar. In the holdout, t-statistics were positive but only 0.46-1.83. The effect may be real historically, but this notebook cannot say it is strong in recent years.
+
+## A simple strategy needs more than a signal
+
+The first full strategy is deliberately plain: go long or short according to the sign of the 5-day return, use equal-risk sizing and rebalance daily. It is profitable after costs, but weak. The notebook reports about 11% a year with a -67% maximum drawdown over the full period, below simply holding BTC.
+
+That result separates an apparent effect from a usable strategy. A trend edge can exist while the simplest implementation still gives a poor trade-off against drawdown.
+
+The notebook then blends the signs of 3, 5, 10 and 20-day returns. The score is from -1 to +1, depending on whether the lookbacks agree and in which direction. Hysteresis is applied to the blended score: a position changes only when the score differs from the current one by more than 0.5. The intent is to avoid acting on small wobbles that cause trades and costs.
+
+```python
+def hysteresis(raw, thr=0.5):
+    """Only move to a new score when it differs from the current one by more than thr."""
+    out = np.full(raw.shape, np.nan); v = raw.values  # output, and raw values as numpy (fast)
+    for j in range(v.shape[1]):                      # each coin
+        cur = 0.0  # start flat
+        for i in range(v.shape[0]):                  # each day
+            if np.isnan(v[i, j]):  # coin not trading that day
+                continue
+            if abs(v[i, j] - cur) > thr:  # big enough change -> switch
+                cur = v[i, j]  # adopt the new score
+            out[i, j] = cur  # record today's score
+    return pd.DataFrame(out, index=raw.index, columns=raw.columns)  # back to a table
+```
+
+![Growth and drawdown for the simplest V0 strategy, Bitcoin hold and top-20 equal-weight hold](simple-v0-comparison.png){fig-alt="Chart comparing growth and drawdown for the simplest V0 strategy, Bitcoin hold and top-20 equal-weight hold." fig-cap="The simplest strategy makes money after costs but remains drawdown-prone."}
+
+The chart provides the trade-off behind the result: V0 is profitable after costs, but remains weaker and highly drawdown-prone than a simple read of the backtest might suggest.
+
+## Sizing matters more than small rule variations
+
+The notebook's next large improvement came from sizing rather than a new prediction rule. Carver-style sizing combines volatility targeting with an instrument diversification multiplier and a no-trade buffer. Volatile coins receive smaller positions, and correlated coins receive less portfolio risk than they would under a naive sum of positions.
+
+With the C2 signal, simple sizing gave a 1.47 CAGR/DD ratio on design and 0.48 in the holdout. Carver sizing raised those ratios to 2.73 and 0.77. This is a useful result, although the notebook's strict unseen-coins holdout remains weak: Carver sizing turned the small-coin result from -7.6% to +6.8% CAGR.
+
+The notebook also tests parameter tuning and concentrated bets. Walk-forward selection changed the lookbacks selected over time and earned less than fixed 3/5/10/20-day rules. Trading only “best” setups and putting more risk there collapsed to -49.6% CAGR with a -96.2% maximum drawdown in the holdout. The lesson is to be cautious with concentration: with a roughly 49% win rate, a fewer-trade setup can concentrate losses rather than confidence.
+
+## The final result is promising, not proven
+
+The final rules combine the top-20 dollar-volume universe, the blended 3/5/10/20-day signal with hysteresis, the C2 trend filter, Carver sizing, a long-position tilt and a short-position reduction on oversold conditions. The strategy is scaled to Bitcoin-level volatility, with the scale measured on design data only.
+
+![Growth and drawdown for the final rules, base rules and Bitcoin hold](final-strategy-comparison.png){fig-alt="Equity and drawdown chart comparing final rules, base rules and Bitcoin hold from 2019 to today." fig-cap="Final strategy compared with base rules and Bitcoin hold."}
+
+In the holdout, the final rules reported 46.2% CAGR and -38.2% maximum drawdown, versus 39.3% and -53.0% for BTC. Over the full 2019-today period, the reported figures were 92.8% and -38.2%, versus 42.0% and -76.6% for BTC.
+
+Those figures should not be read as proof that the extra layers beat BTC. The holdout paired comparison produced t = 0.18 for final versus BTC and t = 0.65 for final versus base. The final strategy's holdout bootstrap range for CAGR was -14% to +139%, while its maximum-drawdown range was -78% to -33%. Four years of crypto is not enough to narrow those possibilities.
+
+## What the notebook says we should take from it
+
+The useful conclusion is narrower than “crypto momentum works.” The notebook found a positive trend effect historically, but its strength weakened in the holdout. Fixed rules and sizing changes were more credible than repeated tuning, and spreading risk across the chosen rule set was more reliable than concentrating on selected setups.
+
+The notebook also demonstrates how easily apparent performance can break. A 90-day filter with today's result included in the window looked excellent; shifting the window to past results reversed the conclusion.
+
+Several limits matter beside each claim:
+
+- The spot universe contains 157 coins listed today, so missing delisted coins may create survivorship bias.
+- Unseen-coins holdout years are a small, rough sample.
+- Funding was approximated for missing coins and could differ for a real futures position.
+- Funding results end 2026-02-24 while the top reference copy says data run to 2026-11-25 and later final-strategy outputs extend farther, so the periods are not fully aligned.
+- The notebook says the original C2 choice came from a different design set and should be re-tested; that locked follow-up is not presented.
+- The notebook describes paper trading and a live-code reproduction check as the next real test.
+
+The result is therefore a research lead, not an investment conclusion: a plausible trend effect, a more robust-looking sizing approach and a final strategy with uncertain out-of-sample advantages. The honest test will be whether future paper-trading returns and live-code reproduction match the assumptions that produced the backtest.
