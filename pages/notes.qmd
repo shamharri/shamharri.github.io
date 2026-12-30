@@ -10,4 +10,4 @@ number-sections: false
 
 Standalone write-ups.
 
-- [Crypto Signal Engine](../posts/crypto-signal-engine/): LightGBM with triple-barrier labelling on Binance data.
+No standalone notes have been published yet.

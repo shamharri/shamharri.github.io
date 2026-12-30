@@ -2,7 +2,7 @@
 
 ## Python environment
 - This repo runs on Windows, and Copilot's terminal is PowerShell.
-- Always use the Python in `.venv`: `.venv/Scripts/python.exe`. Do not use plain `python`, `pip` or `jupyter`.
+- Always start by using the Python in `.venv`: `.venv/Scripts/python.exe`. Do not use plain `python`, `pip` or `jupyter`.
 - Run tools as modules, for example `.venv/Scripts/python.exe -m nbconvert`.
 - Run commands from the repo root.
 
