@@ -36,7 +36,7 @@
      --accent-faint  link underlines, search box glow */
 
 /* ===== warm brown) ===== */
-/* :root {
+:root {
     --bg: #FDFCF9;
     --text: #292524;
     --heading: #2E2B2B;
@@ -47,7 +47,7 @@
     --code-bg: #F7F5F0;
     --line: rgba(0, 0, 0, 0.08);
     --accent-faint: rgba(139, 69, 19, 0.20);
-} */
+}
 
 /* ===== NAVY ===== */
 /* :root {
@@ -134,7 +134,7 @@
 } */
 
 /* ===== DUSTY BLUE ===== */
-:root {
+/* :root {
     --bg: #FAF8F5;
     --text: #272A2E;
     --heading: #262E3A;
@@ -145,7 +145,7 @@
     --code-bg: #EEF0F2;
     --line: rgba(40, 55, 80, 0.10);
     --accent-faint: rgba(63, 95, 134, 0.22);
-}
+} */
 
 /* --- 1. The Layout Skeleton (Crucial Fixes) --- */
 body {
@@ -324,7 +324,9 @@ a:hover {
 
 /* No date shown, so no separator before reading time */
 .listing-reading-time::before {
-    content: none;
+    content: "•";
+    margin: 0 0.5em;
+    color: #ccc;
 }
 
 /* 4. The Title */

@@ -6,14 +6,12 @@ toc: false
 number-sections: false
 listing:
   contents: ../posts/*/index.qmd
-  sort:
-    - "order"
-    - "title"
+  sort: "date desc"
   type: default
   sort-ui: false
   filter-ui: false
   image-height: 0px
-  fields: [title, description, categories, reading-time]
+  fields: [date, title, description, categories, reading-time]
   page-size: 20
 ---
 

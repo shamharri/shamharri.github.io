@@ -10,4 +10,4 @@ number-sections: false
 
 Standalone write-ups.
 
-No standalone notes have been published yet.
+- [From hunch to tested strategy: a systematic trading research framework](../posts/systematic-trading-research-framework/): A staged trading-research framework uses explicit stop rules to test an idea cheaply before adding complexity or risking capital.

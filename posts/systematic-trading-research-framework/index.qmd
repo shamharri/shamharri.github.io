@@ -1,0 +1,163 @@
+---
+title: "From hunch to tested strategy: a systematic trading research framework"
+date: 2026-12-31
+description: "A staged trading-research framework uses explicit stop rules to test an idea cheaply before adding complexity or risking capital."
+categories: [Quantitative Research]
+content-type: note
+draft: false
+format:
+  html:
+    number-sections: false
+---
+
+## **A backtest needs gates**
+
+A good-looking backtest can hide a weak idea. The effect may have no clear explanation, the data may not represent what could have been traded, or costs may erase the return. I use a sequence of questions with explicit stop rules so an idea has to earn the next stage of research.
+
+A **holdout** is later data kept apart from design decisions and used to check whether fixed rules carry over. A **t-stat** compares an estimated effect with its variability; here it helps judge how strong the difference between risers and fallers is. A **drawdown** is the fall in value from a previous peak to a later low.
+
+The framework has eleven stages. The gates are where an idea must pass a specific test before I invest more work in it.
+
+| Stage | What it asks | Stop or go back if |
+|---|---|---|
+| 0. Idea | Who is on the other side, and why might the edge persist? | I cannot explain it simply. |
+| 1. Hypothesis | What claim can I test, and what would disprove it? | Nothing could prove it wrong. |
+| 2. Experiment design | Which assets, periods, costs, benchmarks and pass rules will I use? | The rules depend on seeing results. |
+| 3. Data collection | Can I trust the data, including assets that no longer trade? | The data cannot be trusted. |
+| 4. Preprocessing | Are dates aligned, unwanted assets removed and checks passed? | The checks fail. |
+| **5. Gate 1: Edge study** | Does the raw effect exist? | It is zero or appears only in one period. |
+| **6. Gate 2: Simplest strategy** | Does it make money after costs? | It loses money after costs. |
+| 7. Add layers | Does each new rule improve the previous version? | A layer does not beat the version before it. |
+| **8. Gate 3: Robustness** | Does the locked result hold up to attempts to break it? | It depends on one setting, asset or period. |
+| 9. Paper trade | Does it behave like the backtest without real money? | It behaves differently from the backtest. |
+| 10. Live and monitor | Can I manage the strategy with a planned stopping rule? | The fall from the peak exceeds the planned limit. |
+
+The stop rules keep the process honest. An unexplained edge does not merit a complex test; a failed test stays on record, and any repair must pass under its own rules.
+
+## **Start with a reason and a test plan**
+
+The first stages turn an idea into a claim that could be wrong. In the notebook, the proposed edge is crypto momentum: prices that have risen may keep rising for a while. The hypothesis is more specific: rises over 3, 5, 10 or 20 days should predict better next-day returns than falls.
+
+Before testing, I set the design period, holdout, trading universe, costs, benchmark and pass rule. Here, the design years are 2019–2022 and the holdout starts in 2023. The notebook notes that earlier versions had already exposed the researcher to results from this period, so it is not a fully blind test.
+
+The plan also says what would count as evidence. For the first gate, the riser-minus-faller effect must clear a t-stat threshold for several lookbacks in the design period, and remain positive across all four in the holdout. Fixing the rule in advance prevents a disappointing result from becoming a reason to change the target.
+
+## **Make the data trustworthy**
+
+The data stages are about whether the test represents assets and prices that could have existed at the time. The notebook uses daily Binance spot prices and volume, and later adds funding data for robustness checks. Its price history includes coins that stopped trading, which helps avoid looking only at survivors.
+
+Preprocessing handles issues that could look like momentum when they are not. Reused tickers are split into separate histories; tokenised stocks, pegged or leveraged tokens, and extreme repricing across gaps are removed. Each coin's first 90 days are skipped. After cleaning, there are no duplicate dates or missing calendar days, and the 2021 BTC return is about 60%, matching the notebook's stated check. These checks do not prove every data choice is perfect, but they make data quality a gate rather than an assumption.
+
+## **Gate 1: does the effect exist?**
+
+Before building a strategy, I compare the next-day returns of recent risers and fallers, scaled by each coin's typical daily volatility. In the design period, the 5-, 10- and 20-day lookbacks have t-stats of 3.97, 4.56 and 4.09; the 3-day result is 2.67. In the holdout, all four spreads remain positive, but their t-stats range from 0.74 to 3.04. That meets the notebook's pre-set pass rule, although the weaker holdout result is a reason to be cautious.
+
+This shortened excerpt keeps the notebook's group, period and lookback loops so the riser/faller comparison and t-stat calculation retain their original indentation. Setup and table assembly are omitted.
+
+```python
+# test the coins we trade, then the unseen coins
+for group, members in {'Top 20': U20, 'Unseen': UNSEEN}.items():
+    # test the design and holdout periods separately
+    for period, (start, end) in {'Design': DESIGN, 'Holdout': HOLDOUT}.items():
+        # next-day return as a % of a normal daily move, this group only
+        z = (RET / dvol * 100).where(members).loc[start:end]
+        # try each lookback
+        for lb in (3, 5, 10, 20):
+            # +1 if the coin rose over the lookback, -1 if it fell
+            sign = np.sign(L.diff(lb)).loc[start:end]
+            # average next day result of risers and fallers, one number per day
+            risers = z.where(sign > 0).mean(axis=1)
+            fallers = z.where(sign < 0).mean(axis=1)
+            # isolate trend effect on days with both risers and fallers
+            spread = (risers - fallers).dropna()
+            # mean spread divided by how much it could vary by luck
+            t = spread.mean() / (spread.std() / np.sqrt(len(spread)))
+```
+
+![Design and holdout riser-minus-faller spreads by lookback.](edge-spread-by-lookback.png){fig-alt="Grouped bar charts compare four lookbacks for top-20 and unseen coins; the holdout spreads are generally weaker than the design spreads."}
+
+The plot makes the difference between groups and periods easier to see. It is still an edge study, not evidence that a tradeable strategy will cover its costs.
+
+## **Gate 2: does it make money after costs?**
+
+The simplest strategy averages the four lookback directions equally into a long/short score. Positions are sized by volatility, so calmer coins carry larger positions than more volatile ones. A position decided at today's close earns tomorrow's return; turnover costs are deducted when positions change.
+
+The notebook compares strategies using CAGR (compound annual growth rate) divided by maximum drawdown: annual growth for each unit of the worst peak-to-trough fall. The simplest strategy scores 0.68 in the design period, versus 0.58 for holding BTC. It fails in the holdout: its CAGR is -0.64% and its score is -0.01, while BTC's CAGR is 31.33% and its score is 0.48.
+
+Before costs, the holdout CAGR is 24.51%; after costs it is -0.64%, a 25.15 percentage-point reduction. The notebook's “about 24 percentage points” description matches the design-period difference (24.12 points), not the holdout table. The cost-adjusted failure is the important decision: Gate 2 says stop.
+
+```python
+# tomorrow's % change, moved back onto today's row; gaps are not filled
+RET = close.pct_change(fill_method=None).shift(-1)
+
+# cost of buying then selling: 0.20% for most coins, 0.12% for BTC and ETH
+COST = pd.Series(0.0020, index=close.columns)
+COST[['BTC', 'ETH']] = 0.0012
+
+def backtest(W, costs=True):
+    """Daily return of a table of weights (share of the portfolio in each coin)."""
+    # no weight means no position
+    W = W.fillna(0)
+    # today's position earns tomorrow's return
+    pnl = (W * RET).sum(axis=1)
+    if costs:
+        # how much of each coin we bought or sold today
+        trades = W.diff().abs()
+        # charge half the round-trip cost on each trade
+        pnl = pnl - (trades * COST / 2).sum(axis=1)
+    # drop the last day, as its next-day return isn't known yet
+    return pnl.iloc[:-1]
+```
+
+![Growth of the simplest strategy after costs compared with BTC and a top-20 hold, with the holdout boundary.](simplest-strategy-vs-benchmarks.png){fig-alt="A line chart shows the strategy and two benchmarks from 2019 onward; the dashed vertical line marks the start of the holdout."}
+
+The notebook does continue, but it does not erase the failed result. Because the strategy made money before costs, it tests a specific repair—trading less—as a new experiment with its own pass rule. The failed version remains failed.
+
+## **Add layers one at a time**
+
+Each layer gets a mini-plan and a before-and-after comparison. Hysteresis ignores small changes in the signal to reduce trading. It improves the design score from 0.68 to 1.03, but the holdout score rises only from -0.01 to 0.23, still below BTC's 0.48. A BTC-volatility filter is also kept.
+
+The sizing experiment shows why a pre-set hurdle matters. Risk sharing lifts the design score from 1.19 to 1.27, but the gain is 0.08, below the required 0.10. It is dropped without a holdout test. The failed result stays on record; it is not tuned into a pass.
+
+## **Gate 3: does the result hold up?**
+
+Once the strategy is locked, the final gate tries to break it. The notebook checks funding, doubled trading costs, alternative lookbacks, year-by-year performance, one-day-late execution and 200 random timing shifts. After costs and funding, the realistic-account holdout score is 0.62, compared with 0.48 for BTC. But the holdout advantage depends heavily on 2026, and the strategy's t-stat is 2.26, below the notebook's stricter threshold of 3.
+
+Cost sensitivity is another warning. With doubled trading costs, the holdout score falls to 0.27 without funding and 0.23 when funding is included; both are below BTC's 0.48. A one-day execution delay also sharply reduces the holdout score. The backtest assumes trades happen exactly at the daily close, so that assumption matters.
+
+The notebook's verdict is “passed, but fragile”. **My own stop rule treats the dependence on 2026 as a warning sign: this is not ready for real money.** Passing the framework's stated checks does not override a stop rule that says the evidence is too concentrated or too sensitive.
+
+The code below checks both whether a one-day delay changes the result and whether randomly shifted signals can perform as well.
+
+```python
+# 1) trade every signal one day late
+late = {'final strategy': W_final, 'one day late': make_weights(T_best.shift(1))}
+print('DESIGN\n', compare(late, DESIGN))
+print('HOLDOUT\n', compare(late, HOLDOUT))
+
+def return_per_risk(weights):
+    """Yearly return per unit of risk after costs, since 2019."""
+    r = backtest(weights).loc['2019':]
+    return r.mean() / r.std() * np.sqrt(365)
+
+# 2) the same scores, moved to random dates
+real = return_per_risk(W_final)
+# fixed seed, so the result can be repeated
+rng = np.random.default_rng(0)
+random_scores = []
+for _ in range(200):
+    # move all the scores by the same random number of days, at least 90
+    days = rng.integers(90, len(T_best) - 90)
+    moved = pd.DataFrame(np.roll(T_best.values, days, axis=0), index=T_best.index, columns=T_best.columns)
+    random_scores.append(return_per_risk(make_weights(moved)))
+print('real:', round(real, 2), '| random average:', round(np.mean(random_scores), 2),
+      '| random versions that did as well:', f'{np.mean(np.array(random_scores) >= real):.1%}')
+```
+
+## **What comes next: paper trade, then live**
+
+The notebook proposes paper-trading the locked rules without money, comparing the daily record with the backtest, and stopping if they behave differently. Only after that would it move to small live positions with a stopping rule based on the fall from the peak. Neither stage has results in the notebook.
+
+This example taught me that passing a gate earns the next test, not a conclusion: the raw effect passed Gate 1, but the simplest after-cost strategy failed Gate 2. A separate trading-less test was allowed to proceed, while the sizing change that missed its threshold was dropped. The fragile final verdict is still not permission to trade; under my own stop rule, its dependence on 2026 is a warning.
+
+<!-- TODO: Add your personal view on what using this framework changed in how you decide when to stop. -->
