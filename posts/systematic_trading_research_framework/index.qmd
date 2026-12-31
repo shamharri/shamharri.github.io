@@ -1,5 +1,6 @@
 ---
 title: "Daily time-series momentum in crypto"
+date: 2026-12-30
 description: "A staged crypto-momentum test shows which strategy changes survived costs and holdout checks, and why the apparent edge remains fragile."
 categories: [Quantitative Research]
 content-type: note
@@ -7,7 +8,6 @@ project-ids: [crypto-trend-research]
 draft: false
 ---
 
-date: 30.12.2026
 
 A positive market effect does not automatically make a good strategy. In this crypto-momentum test, recent risers did better than fallers, but the simplest strategy lost money after costs in the holdout period. It only improved after I made it trade less and cut exposure when Bitcoin volatility was unusually high.
 

@@ -29,8 +29,7 @@ draft: true
 ---
 ```
 
-- `title`, `description`, `categories`, `content-type` and `draft` are always needed. The rest are optional.
-- Never add a `date`.
+- `title`, `date`, `description`, `categories`, `content-type` and `draft` are always needed. The rest are optional.
 - The blog covers many topics, so categories can grow. Reuse one if it fits, and ask before adding a new one.
 - Start headings at `##`, and don't number them. The site does that.
 - Only cite papers that are in `references.bib`, using `[@key]`.
