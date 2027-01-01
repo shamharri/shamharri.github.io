@@ -11,15 +11,3 @@ number-sections: false
 Longer-running projects and the write-ups that belong to each.
 
 Projects marked (WIP) are still in progress.
-
-## Crypto Signal Engine
-Machine-learning trading signals on crypto: LightGBM with triple-barrier labelling on Binance data.
-
-- Code: [available on request](../pages/about.html)
-
-Writing for this project is not published yet.
-
-## Crypto Trend Research (WIP)
-Testing a long/short crypto trend strategy against simply holding BTC.
-
-Writing for this project is not published yet.

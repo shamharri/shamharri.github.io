@@ -10,19 +10,19 @@
 #   summary    one or two sentences
 #   repo_links optional list of {label, text, url}
 
-projects:
-  - id: crypto-signal-engine
-    title: "Crypto Signal Engine"
-    order: 10
-    status: active
-    summary: "Machine-learning trading signals on crypto: LightGBM with triple-barrier labelling on Binance data."
-    repo_links:
-      - label: "Code"
-        text: "available on request"
-        url: "../pages/about.html"
+projects: []
+  # - id: crypto-signal-engine
+  #   title: "Crypto Signal Engine"
+  #   order: 10
+  #   status: active
+  #   summary: "Machine-learning trading signals on crypto: LightGBM with triple-barrier labelling on Binance data."
+  #   repo_links:
+  #     - label: "Code"
+  #       text: "available on request"
+  #       url: "../pages/about.html"
 
-  - id: crypto-trend-research
-    title: "Crypto Trend Research"
-    order: 20
-    status: wip
-    summary: "Testing a long/short crypto trend strategy against simply holding BTC."
+  # - id: crypto-trend-research
+  #   title: "Crypto Trend Research"
+  #   order: 20
+  #   status: wip
+  #   summary: "Testing a long/short crypto trend strategy against simply holding BTC."

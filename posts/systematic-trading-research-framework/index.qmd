@@ -2,8 +2,11 @@
 title: "From hunch to tested strategy: a systematic trading research framework"
 date: 2026-12-31
 description: "A staged trading-research framework uses explicit stop rules to test an idea cheaply before adding complexity or risking capital."
-categories: [Quantitative Research]
-content-type: note
+categories: [Quantitative Research, Trading Strategies, Crypto]
+content-type: series
+series-id: cryptocurrency-momentum-from-research-to-deployment
+series-title: "Cryptocurrency Momentum: From Research to Deployment"
+series-part: 1
 draft: false
 format:
   html:
