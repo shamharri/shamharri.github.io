@@ -12,8 +12,7 @@ format:
   html:
     number-sections: false
 ---
-
-## **A backtest needs gates**
+**Code:** [Daily time-series momentum notebook](https://github.com/shamharri/quant-research/blob/main/crypto/notebooks/time_series_momentum/01_daily_tsmom.ipynb)
 
 A good-looking backtest can hide a weak idea. The effect may have no clear explanation, the data may not represent what could have been traded, or costs may erase the return. I use a sequence of questions with explicit stop rules so an idea has to earn the next stage of research.
 
@@ -55,7 +54,7 @@ Preprocessing handles issues that could look like momentum when they are not. Re
 
 Before building a strategy, I compare the next-day returns of recent risers and fallers, scaled by each coin's typical daily volatility. In the design period, the 5-, 10- and 20-day lookbacks have t-stats of 3.97, 4.56 and 4.09; the 3-day result is 2.67. In the holdout, all four spreads remain positive, but their t-stats range from 0.74 to 3.04. That meets the notebook's pre-set pass rule, although the weaker holdout result is a reason to be cautious.
 
-This shortened excerpt keeps the notebook's group, period and lookback loops so the riser/faller comparison and t-stat calculation retain their original indentation. Setup and table assembly are omitted.
+This is a shortened version of the code. It compares risers with fallers, then calculates the t-stat.
 
 ```python
 # test the coins we trade, then the unseen coins
@@ -87,7 +86,7 @@ The simplest strategy averages the four lookback directions equally into a long/
 
 The notebook compares strategies using CAGR (compound annual growth rate) divided by maximum drawdown: annual growth for each unit of the worst peak-to-trough fall. The simplest strategy scores 0.68 in the design period, versus 0.58 for holding BTC. It fails in the holdout: its CAGR is -0.64% and its score is -0.01, while BTC's CAGR is 31.33% and its score is 0.48.
 
-Before costs, the holdout CAGR is 24.51%; after costs it is -0.64%, a 25.15 percentage-point reduction. The notebook's “about 24 percentage points” description matches the design-period difference (24.12 points), not the holdout table. The cost-adjusted failure is the important decision: Gate 2 says stop.
+Before costs, the holdout CAGR is 24.51%. After costs it is -0.64%, a drop of about 25 percentage points. The decision is clear: Gate 2 says stop.
 
 ```python
 # tomorrow's % change, moved back onto today's row; gaps are not filled
@@ -124,7 +123,21 @@ The sizing experiment shows why a pre-set hurdle matters. Risk sharing lifts the
 
 ## **Gate 3: does the result hold up?**
 
-Once the strategy is locked, the final gate tries to break it. The notebook checks funding, doubled trading costs, alternative lookbacks, year-by-year performance, one-day-late execution and 200 random timing shifts. After costs and funding, the realistic-account holdout score is 0.62, compared with 0.48 for BTC. But the holdout advantage depends heavily on 2026, and the strategy's t-stat is 2.26, below the notebook's stricter threshold of 3.
+Once the strategy is locked, the final gate tries to break it. The notebook checks funding, doubled trading costs, alternative lookbacks, year-by-year performance, one-day-late execution and 200 random timing shifts. After costs and funding, the realistic-account holdout score is 0.62, compared with 0.48 for BTC. But beating BTC in the holdout depends on one year, as the yearly returns show:
+
+| Year | Period | Strategy | Holding BTC | Winner |
+|---|---|---:|---:|---|
+| 2020 | Design | +91% | +315% | BTC |
+| 2021 | Design | +73% | +60% | Strategy |
+| 2022 | Design | +12% | -64% | Strategy |
+| 2023 | Holdout | +88% | +156% | BTC |
+| 2024 | Holdout | +39% | +121% | BTC |
+| 2025 | Holdout | -35% | -6% | BTC |
+| 2026 | Holdout | +103% | -44% | Strategy |
+
+: Yearly returns after trading costs. The strategy also pays funding fees. Data for 2026 runs to 27 December.
+
+From 2023 to 2025 the strategy grew 1.7x while BTC grew 5.3x. It only moved ahead in 2026, when BTC fell sharply. Its main strength seems to be holding up when BTC falls, not beating it when BTC rises. Its t-stat is also 2.26, below the notebook's stricter threshold of 3.
 
 Cost sensitivity is another warning. With doubled trading costs, the holdout score falls to 0.27 without funding and 0.23 when funding is included; both are below BTC's 0.48. A one-day execution delay also sharply reduces the holdout score. The backtest assumes trades happen exactly at the daily close, so that assumption matters.
 
